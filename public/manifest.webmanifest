@@ -1,0 +1,47 @@
+{
+  "id": "/",
+  "name": "Baitwise: Scam Checker",
+  "short_name": "Baitwise",
+  "description": "Check any suspicious message or link for scams in seconds, in 16 languages. See the red flags and warn your friends. Runs on your phone, nothing is sent anywhere.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#141517",
+  "theme_color": "#0b0b0c",
+  "lang": "en",
+  "categories": [
+    "utilities",
+    "security",
+    "productivity"
+  ],
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "share_target": {
+    "action": "/",
+    "method": "GET",
+    "params": {
+      "title": "title",
+      "text": "text",
+      "url": "url"
+    }
+  }
+}

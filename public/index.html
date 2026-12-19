@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Baitwise: check it before you click it</title>
+<meta name="description" content="Paste a suspicious message or link and Baitwise tells you if it's a scam, shows the red flags and what to do next. 16 languages, works offline, 100% private.">
+<meta name="theme-color" content="#0b0b0c">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="preload" href="fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header><div class="wrap">
+  <div class="logo"><i></i>Baitwise</div>
+  <div class="hright">
+    <div class="stats"><span><b id="nChecks">0</b> <span data-i18n="checked">checked</span></span><span><b id="nCaught">0</b> <span data-i18n="caught">scams caught</span></span></div>
+    <span id="offline" data-i18n="offline" hidden>Offline: still works</span>
+    <button id="openSettings" class="gear" aria-label="Settings" data-i18n-aria="settings">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.488.488 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.484.484 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg>
+    </button>
+  </div>
+</div></header>
+
+<main class="wrap">
+<section class="hero">
+  <h1 data-i18n="h1">Got a weird message? Check it before you click.</h1>
+  <p data-i18n="intro">Paste any SMS, email, WhatsApp message or link. Baitwise scores the risk, shows the red flags and tells you exactly what to do. It all happens on your phone.</p>
+  <div class="grid">
+    <div class="panel">
+      <label for="msg" class="lbl" data-i18n="msgLabel">The suspicious message</label>
+      <textarea id="msg" maxlength="20000" data-i18n-ph="placeholder" placeholder="Paste the message, email or link here…" dir="auto"></textarea>
+      <div class="row"><button class="go" id="go" data-i18n="checkBtn">Check it</button></div>
+      <div id="sampleBox">
+        <div class="chips" id="chips"></div>
+        <p class="small" data-i18n="samplesHint">Sample messages to try.</p>
+      </div>
+      <p class="private" data-i18n-html="privateNote"><strong>100% private.</strong> Every check runs on your phone. Your messages are never sent anywhere, never saved, and links are never opened. It even works offline.</p>
+    </div>
+
+    <div class="panel res" aria-live="polite">
+      <div class="readout"><span id="score">–</span><span id="verdict" data-i18n="waiting">Waiting for a message</span></div>
+      <div class="scale">
+        <div class="ticks" id="ticks"></div>
+        <div class="zones" id="zones"></div>
+        <div id="ptr"></div>
+        <div class="lbls"><span data-i18n="safe">Safe</span><span data-i18n="suspicious">Suspicious</span><span data-i18n="scam">Scam</span></div>
+      </div>
+      <p id="summary"></p>
+      <p id="empty" data-i18n="empty">Your risk score, red flags and next steps appear here.</p>
+      <div id="details" hidden>
+        <h3 data-i18n="flagsH">Red flags found</h3><ul class="flags" id="flags"></ul>
+        <h3 data-i18n="todoH">What to do now</h3><ul class="flags todo" id="todo"></ul>
+        <button id="report" class="linkbtn" data-i18n="report">Report a problem with this result</button>
+      </div>
+      <p id="mode"></p>
+      <p class="disclaim" data-i18n="disclaimer">Baitwise gives guidance, not a guarantee.</p>
+    </div>
+  </div>
+</section>
+
+<section class="share">
+  <h2 data-i18n="shareH">Warn your people in one tap</h2>
+  <div class="sgrid">
+    <div>
+      <div class="card">
+        <span class="tag" id="cTag">SCAM ALERT</span>
+        <h3 id="cTitle" data-i18n="cardTitle">Check it before you click it</h3>
+        <p id="cBody" data-i18n="cardBody">Run a check above and your warning card appears here.</p>
+        <div class="foot" data-i18n="cardFoot">Checked with Baitwise</div>
+      </div>
+      <div class="row">
+        <button id="shareBtn" class="primary" data-i18n="shareBtn">Share warning</button>
+        <button id="copy" data-i18n="copyBtn">Copy text</button>
+        <span id="copied" role="status"></span>
+      </div>
+    </div>
+    <div class="steps">
+      <div><b>1</b><span data-i18n-html="step1"></span></div>
+      <div><b>2</b><span data-i18n-html="step2"></span></div>
+      <div><b>3</b><span data-i18n-html="step3"></span></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap">
+  <span>Baitwise</span>
+  <a href="privacy.html" data-i18n="privacy">Privacy policy</a>
+</div></footer>
+
+<dialog id="settings" aria-labelledby="setTitle">
+  <div class="dhead"><h2 id="setTitle" data-i18n="settings">Settings</h2><button id="closeSettings" class="x" data-i18n-aria="close" aria-label="Close">×</button></div>
+
+  <div class="set">
+    <label for="sLang" data-i18n="language">Language</label>
+    <select id="sLang"></select>
+  </div>
+  <div class="set">
+    <label for="sTheme" data-i18n="theme">Theme</label>
+    <select id="sTheme"><option value="auto" data-i18n="themeAuto">Automatic</option><option value="light" data-i18n="themeLight">Light</option><option value="dark" data-i18n="themeDark">Dark</option></select>
+  </div>
+  <div class="set">
+    <label for="sSize" data-i18n="textSize">Text size</label>
+    <select id="sSize"><option value="normal" data-i18n="sizeNormal">Normal</option><option value="large" data-i18n="sizeLarge">Large</option></select>
+  </div>
+  <div class="set">
+    <label for="sSens" data-i18n="sensitivity">Sensitivity</label>
+    <select id="sSens"><option value="normal" data-i18n="sensNormal">Normal</option><option value="strict" data-i18n="sensStrict">Strict</option></select>
+    <p class="help" data-i18n="sensHelp"></p>
+  </div>
+  <div class="set check">
+    <input type="checkbox" id="sAuto"><label for="sAuto"><span data-i18n="autoCheck">Auto-check shared messages</span><small data-i18n="autoCheckHelp"></small></label>
+  </div>
+  <div class="set check">
+    <input type="checkbox" id="sSamples"><label for="sSamples"><span data-i18n="showSamples">Show sample messages</span></label>
+  </div>
+
+  <div class="actions">
+    <div><button id="installBtn" data-i18n="install">Install the app</button><p class="help" id="installMsg" data-i18n="installHelp"></p></div>
+    <button id="inviteBtn" data-i18n="invite">Invite friends</button>
+    <a id="contactLink" class="btnlink" href="mailto:baitwise.help@gmail.com"><span data-i18n="contact">Contact us</span>: baitwise.help@gmail.com</a>
+    <a class="btnlink" href="privacy.html" data-i18n="privacy">Privacy policy</a>
+    <button id="resetBtn" data-i18n="resetCounts">Reset my counters</button>
+    <span id="setMsg" role="status"></span>
+  </div>
+  <p class="about" data-i18n="about"></p>
+</dialog>
+
+<script src="rules.js" defer></script>
+<script src="lang/en.js" defer></script>
+<script src="app.js" defer></script>
+</body>
+</html>
